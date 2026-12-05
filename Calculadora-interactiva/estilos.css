@@ -32,7 +32,13 @@ body {
   font-family: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
   line-height: 1.5;
   color: var(--texto);
-  background-color: var(--fondo);
+  background-image: url("img/calculadora.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
 }
 
 /* El atributo hidden debe ocultar siempre el elemento */
