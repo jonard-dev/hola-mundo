@@ -1,80 +1,116 @@
-<!doctype html>
-<html lang="es">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="es" lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jonard Enmanuel | Software Engineer</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Portafolio personal | Jonard Ávila</title>
+
+    <!-- HOJA DE ESTILO EXTERNA: contiene la presentación general de la página -->
+    <link rel="stylesheet" type="text/css" href="estilos.css" />
+
+    <!-- ESTILO EMBEBIDO: una regla escrita dentro del encabezado (head) -->
+    <style type="text/css">
+      .resaltado-embebido {
+        background-color: #fff3cd;
+        padding: 0 4px;
+      }
+    </style>
   </head>
 
   <body>
-    <header>
-      <h1>Jonard Enmanuel | Software Engineer</h1>
-      <nav>
+    <!-- ENCABEZADO: nombre y perfil profesional -->
+    <div id="encabezado">
+      <div>
+        <img
+          src="img/Foto jonard.png"
+          alt="Foto de perfil de Jonard Ávila"
+          width="140"
+          height="140"
+        />
+      </div>
+      <h1>Jonard Enmanuel Ávila Rosario</h1>
+      <p class="perfil">
+        Estudiante de Ingeniería de Software y técnico junior en domótica
+      </p>
+    </div>
+
+    <div class="contenedor">
+      <!-- PRESENTACIÓN PERSONAL -->
+      <div id="presentacion" class="seccion">
+        <h2>Presentación personal</h2>
+        <p>
+          Estudio Ingeniería de Software en la UFHEC y trabajo como técnico
+          junior en domótica. Me interesa desarrollar
+          <span class="resaltado-embebido"
+            >proyectos de software útiles para las personas</span
+          >, aprender desarrollo web y unir lo que veo en la universidad con la
+          experiencia práctica de mi trabajo.
+        </p>
+      </div>
+
+      <!-- HABILIDADES -->
+      <div id="habilidades" class="seccion">
+        <h2>Habilidades</h2>
         <ul>
-          <li><a href="#Sobre-mi">Sobre Mí</a></li>
-          <li><a href="#Contactos">Contactos</a></li>
-
-          <br />
-
-          <img
-            src="https://img.magnific.com/vector-gratis/ilustracion-dibujos-animados-nerd-dibujados-mano_23-2151219098.jpg?semt=ais_hybrid&w=740&q=80"
-            alt="Personaje con lentes"
-          />
+          <li>HTML y CSS</li>
+          <li>Git y GitHub</li>
+          <li>Programación de dispositivos de domótica</li>
+          <li>Lectura de planos</li>
+          <li>Diagnóstico de fallas</li>
+          <li>Redacción de correos técnicos</li>
         </ul>
-      </nav>
-    </header>
+      </div>
 
-    <main>
-      <section id="Sobre-mi">
-        <h2>Sobre Mí</h2>
-        <p>Estuante de Ingenieria de Software...</p>
-      </section>
+      <!-- PROYECTOS -->
+      <div id="proyectos" class="seccion">
+        <h2>Proyectos</h2>
 
-      <section id="Contactos">
-        <h2>Contactos</h2>
-        <form action="#">
-          <label for="nombre">Nombre:</label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            placeholder="Escriba su nombre"
-            required
-          />
+        <div class="proyecto">
+          <h3>Página web de la Cafetería Artesanal El Buen Sabor</h3>
+          <p>
+            Proyecto en equipo de Programación Web I. Fui responsable del header
+            y el banner, y además integré los cinco módulos en un solo sitio con
+            HTML, CSS, Git y GitHub.
+          </p>
+        </div>
 
-          <br /><br />
+        <div class="proyecto">
+          <h3>Mi perfil profesional (HTML)</h3>
+          <p>
+            Página de la Unidad 2 hecha solo con HTML: títulos, párrafos,
+            listas, tabla, enlaces e imagen.
+          </p>
+        </div>
 
-          <label for="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="correo"
-            placeholder="tuemail@ejemplo.com"
-            required
-          />
+        <div class="proyecto">
+          <h3>Mi página en XHTML</h3>
+          <p>
+            Página de la Unidad 3 escrita en XHTML 1.0 Strict, con un documento
+            bien formado y una estructura semántica.
+          </p>
+        </div>
+      </div>
 
-          <br /><br />
+      <!-- CONTACTO -->
+      <div id="contacto" class="seccion">
+        <h2>Contacto</h2>
+        <!-- ESTILO EN LÍNEA: el atributo style afecta solo a este enlace -->
+        <p>
+          Correo de ejemplo:
+          <a href="mailto:jonard.avila@example.com" style="font-weight: bold"
+            >jonard.avila@example.com</a
+          >
+        </p>
+        <p>
+          Red profesional:
+          <a href="https://github.com/jonard-dev">GitHub (jonard-dev)</a>
+        </p>
+      </div>
+    </div>
 
-          <label for="mensaje">Mensaje</label>
-          <textarea
-            id="mensaje"
-            name="mensaje"
-            rows="2"
-            placeholder="Escribe tu mensaje aqui...."
-          ></textarea>
-
-          <br /><br />
-
-          <button type="submit">Enviar Mensaje..</button>
-        </form>
-      </section>
-    </main>
-
-    <br /><br />
-
-    <footer>
-      <p>&copy; 2026 Jonard Enmanuel. Todos los derechos reservados.</p>
-    </footer>
+    <!-- PIE DE PÁGINA -->
+    <div id="pie">
+      <p>Práctica de la Unidad IV: CSS. Programación de Aplicaciones Web I.</p>
+    </div>
   </body>
 </html>

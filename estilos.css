@@ -1,0 +1,181 @@
+/* ==========================================================
+   estilos.css
+   Práctica Unidad IV: Portafolio personal con CSS
+   Autor: Jonard Ávila
+
+   Contenido:
+   1. Selector universal
+   2. Herencia (body)
+   3. Selectores agrupados
+   4. Encabezado (id)
+   5. Secciones (clase)
+   6. Habilidades (id)
+   7. Proyectos (clase + herencia)
+   8. Enlaces y contacto
+   9. Pie de página (id)
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. SELECTOR UNIVERSAL (*)
+   Se aplica a TODOS los elementos. Aquí quita los márgenes
+   y rellenos que el navegador pone por defecto.
+   ---------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* ----------------------------------------------------------
+   2. SELECTOR DE TIPO + HERENCIA
+   Estas propiedades se definen en <body>, el contenedor de
+   toda la página, y los elementos que están dentro (p, li,
+   h1, h2...) las HEREDAN sin repetirlas.
+   ---------------------------------------------------------- */
+body {
+  /* Tipografía: fuente principal y alternativas por si falla */
+  font-family: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  /* Colores: texto en hexadecimal y fondo en hexadecimal */
+  color: #12263a;
+  background-color: #eef4f6;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+/* ----------------------------------------------------------
+   3. SELECTORES AGRUPADOS
+   Varias etiquetas separadas por coma comparten las mismas
+   reglas. Evita repetir código.
+   ---------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+h2,
+h3 {
+  color: #1f7a8c;
+}
+
+/* ----------------------------------------------------------
+   4. ENCABEZADO: selector de identificador (#)
+   Un id es único: solo un elemento de la página lo usa.
+   ---------------------------------------------------------- */
+#encabezado {
+  background-color: #12263a;
+  color: white; /* color con nombre */
+  text-align: center;
+  padding: 32px 20px;
+}
+
+#encabezado h1 {
+  font-size: 2.2em; /* 2.2 veces el tamaño heredado */
+  margin: 14px 0 6px 0;
+}
+
+#encabezado img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover; /* recorta la foto sin deformarla */
+  border-radius: 50%; /* la vuelve circular */
+  border: 4px solid #9fd3dc;
+}
+
+/* Selector de clase (.): se puede usar en varios elementos */
+.perfil {
+  font-style: italic; /* propiedad tipográfica adicional */
+  color: rgba(255, 255, 255, 0.85); /* RGBA: blanco con 85% de opacidad */
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------
+   5. CONTENEDOR Y SECCIONES: selectores de clase
+   ---------------------------------------------------------- */
+.contenedor {
+  width: 90%;
+  max-width: 760px;
+  margin: 0 auto; /* centra el bloque horizontalmente */
+  padding-bottom: 24px;
+}
+
+.seccion {
+  margin-top: 32px;
+}
+
+/* Selector descendiente: solo los h2 dentro de .seccion */
+.seccion h2 {
+  border-bottom: 2px solid #1f7a8c;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+}
+
+/* ----------------------------------------------------------
+   6. HABILIDADES: bloques sencillos
+   ---------------------------------------------------------- */
+#habilidades ul {
+  list-style: none; /* quita las viñetas */
+}
+
+#habilidades li {
+  display: inline-block; /* bloques que se acomodan en línea */
+  background-color: #1f7a8c;
+  color: white;
+  padding: 6px 14px;
+  margin: 0 8px 8px 0;
+  border-radius: 20px;
+}
+
+/* ----------------------------------------------------------
+   7. PROYECTOS
+   HERENCIA: el color se define en #proyectos (contenedor) y
+   los <p> de cada proyecto lo heredan. El <h3> NO lo hereda
+   porque tiene su propia regla más específica (.proyecto h3).
+   ---------------------------------------------------------- */
+#proyectos {
+  color: #2f4858;
+}
+
+.proyecto {
+  background-color: white;
+  border: 1px solid #c5d6dc;
+  border-left: 5px solid #1f7a8c;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.proyecto h3 {
+  font-size: 1.1em;
+  margin-bottom: 4px;
+}
+
+/* ----------------------------------------------------------
+   8. ENLACES Y CONTACTO
+   ---------------------------------------------------------- */
+a {
+  color: #1f7a8c;
+}
+
+/* Pseudoclase :hover = cuando el mouse está encima */
+a:hover {
+  color: #12263a;
+}
+
+/* ----------------------------------------------------------
+   9. PIE DE PÁGINA
+   ---------------------------------------------------------- */
+#pie {
+  background-color: #12263a;
+  color: #9fd3dc;
+  text-align: center;
+  font-size: 0.9em;
+  padding: 18px;
+}
+
+#pie p {
+  margin-bottom: 0;
+}
