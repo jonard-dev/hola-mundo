@@ -1,0 +1,261 @@
+/* ==========================================================
+   estilos.css
+   Práctica Unidad V: Calculadora de calificaciones
+   Paleta: violeta profundo + ámbar
+   ========================================================== */
+
+/* --- Colores en un solo lugar (variables CSS) ---
+   Para cambiar la paleta, solo se editan estos valores. */
+:root {
+  --fondo: #f5f3ff;
+  --tarjeta: #ffffff;
+  --primario: #4c1d95;
+  --primario-oscuro: #2e1065;
+  --acento: #f59e0b;
+  --texto: #1e1b4b;
+  --texto-suave: #5b5b8a;
+  --borde: #ddd6fe;
+  --ok: #166534;
+  --ok-fondo: #dcfce7;
+  --mal: #b91c1c;
+  --mal-fondo: #fee2e2;
+}
+
+/* --- Base de la página --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 12px;
+  font-family: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background-color: var(--fondo);
+}
+
+/* El atributo hidden debe ocultar siempre el elemento */
+[hidden] {
+  display: none;
+}
+
+/* --- Tarjeta central --- */
+.tarjeta {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-top: 6px solid var(--acento);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(76, 29, 149, 0.12);
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.6rem;
+  color: var(--primario);
+}
+
+h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+  color: var(--primario);
+}
+
+.intro {
+  margin: 0 0 20px 0;
+  color: var(--texto-suave);
+}
+
+/* --- Formulario --- */
+.campo {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  border: 1px solid #b4a5e0;
+  border-radius: 8px;
+}
+
+input:focus {
+  outline: 3px solid var(--acento);
+  border-color: var(--primario);
+}
+
+/* Campo con error (lo agrega JavaScript) */
+.campo-error {
+  border-color: var(--mal);
+  background-color: var(--mal-fondo);
+}
+
+/* --- Botones --- */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+button {
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--primario);
+  border: 2px solid var(--primario);
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primario-oscuro);
+  border-color: var(--primario-oscuro);
+}
+
+button.secundario {
+  color: var(--primario);
+  background-color: transparent;
+}
+
+button.secundario:hover {
+  color: #ffffff;
+  background-color: var(--primario-oscuro);
+}
+
+/* --- Resultados --- */
+#resultados {
+  margin-top: 8px;
+  padding: 16px;
+  background-color: var(--fondo);
+  border-left: 5px solid var(--acento);
+  border-radius: 8px;
+}
+
+#resultados p {
+  margin: 6px 0;
+}
+
+.aviso-error {
+  padding: 10px 14px;
+  color: var(--mal);
+  background-color: var(--mal-fondo);
+  border-left: 5px solid var(--mal);
+  border-radius: 6px;
+}
+
+.aviso-error ul {
+  margin: 4px 0 0 0;
+  padding-left: 20px;
+}
+
+/* Colores del estado académico (los asigna JavaScript) */
+.aprobado {
+  color: var(--ok);
+}
+
+.reprobado {
+  color: var(--mal);
+}
+
+#res-promedio {
+  font-size: 1.4rem;
+}
+
+/* El estado se ve como una insignia */
+#res-estado {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 999px;
+}
+
+#res-estado.aprobado {
+  background-color: var(--ok-fondo);
+}
+
+#res-estado.reprobado {
+  background-color: var(--mal-fondo);
+}
+
+/* --- Barra de progreso del promedio --- */
+.barra {
+  position: relative;
+  height: 14px;
+  margin: 18px 0 30px 0;
+  background-color: var(--borde);
+  border-radius: 999px;
+}
+
+.barra-relleno {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.barra-relleno.aprobado {
+  background-color: var(--ok);
+}
+
+.barra-relleno.reprobado {
+  background-color: var(--mal);
+}
+
+/* Marca vertical en el 70% (nota para aprobar) */
+.barra-meta {
+  position: absolute;
+  left: 70%;
+  top: -5px;
+  width: 3px;
+  height: 24px;
+  background-color: var(--texto);
+}
+
+.barra-meta::after {
+  content: "70";
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.mensaje {
+  font-weight: bold;
+  color: var(--primario);
+}
+
+/* --- Historial de la sesión --- */
+#historial {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--borde);
+}
+
+#lista-historial {
+  margin: 0 0 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-historial li {
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  background-color: var(--fondo);
+  border-radius: 8px;
+}

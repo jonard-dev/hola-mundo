@@ -1,1 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de calificaciones</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
 
+  <body>
+    <main class="tarjeta">
+      <!-- TÍTULO DE LA APLICACIÓN -->
+      <h1>Calculadora de calificaciones</h1>
+      <p class="intro">
+        Escribe el nombre del estudiante y sus tres calificaciones (de 0 a 100).
+        Con un promedio de 70 o más, el estudiante aprueba.
+      </p>
+
+      <!-- DATOS DE ENTRADA -->
+      <div class="campo">
+        <label for="nombre">Nombre del estudiante</label>
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Ej.: Ana Pérez"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="nota1">Primera calificación</label>
+        <input
+          type="text"
+          id="nota1"
+          inputmode="decimal"
+          placeholder="0 a 100"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="nota2">Segunda calificación</label>
+        <input
+          type="text"
+          id="nota2"
+          inputmode="decimal"
+          placeholder="0 a 100"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="nota3">Tercera calificación</label>
+        <input
+          type="text"
+          id="nota3"
+          inputmode="decimal"
+          placeholder="0 a 100"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- BOTONES -->
+      <div class="acciones">
+        <button type="button" id="btn-calcular">Calcular promedio</button>
+        <button type="button" id="btn-limpiar" class="secundario">
+          Limpiar
+        </button>
+      </div>
+
+      <!-- ÁREA DE RESULTADOS: script.js escribe aquí -->
+      <section id="resultados" aria-live="polite">
+        <h2>Resultados</h2>
+
+        <p id="mensaje-inicial">Aquí aparecerá el resultado.</p>
+
+        <!-- Errores de validación -->
+        <div id="bloque-errores" class="aviso-error" hidden>
+          <p>Revisa lo siguiente:</p>
+          <ul id="lista-errores"></ul>
+        </div>
+
+        <!-- Resultado del cálculo -->
+        <div id="bloque-resultado" hidden>
+          <p>Estudiante: <strong id="res-nombre"></strong></p>
+          <p>Calificaciones: <span id="res-notas"></span></p>
+          <p>Promedio final: <strong id="res-promedio"></strong></p>
+          <p>Condición académica: <strong id="res-estado"></strong></p>
+
+          <!-- Barra de progreso del promedio -->
+          <div class="barra" aria-hidden="true">
+            <div id="barra-relleno" class="barra-relleno"></div>
+            <span class="barra-meta"></span>
+          </div>
+
+          <!-- Análisis del resultado -->
+          <p id="res-mensaje" class="mensaje"></p>
+          <p id="res-diferencia"></p>
+          <p>
+            Mejor evaluación: <strong id="res-mejor"></strong> | Más baja:
+            <strong id="res-menor"></strong>
+          </p>
+        </div>
+      </section>
+
+      <!-- Historial de cálculos de esta sesión -->
+      <section id="historial" hidden>
+        <h2>Historial de esta sesión</h2>
+        <ul id="lista-historial"></ul>
+        <button type="button" id="btn-borrar-historial" class="secundario">
+          Borrar historial
+        </button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
